@@ -19,9 +19,12 @@ module VQE
   , VQEResult(..)
   , valuationForParams
   , compileAnsatz
+  , compileAnsatzWith
   , energyForCircuit
   , energyForParams
+  , energyForParamsWith
   , gridSearch
+  , gridSearchWith
   ) where
 
 import Numeric.Natural (Natural)
@@ -31,12 +34,12 @@ import qualified Data.ByteString.Lazy.Char8 as BL
 import qualified Data.Map.Strict as M
 import qualified Data.Set as SSet
 import System.Exit (ExitCode(..))
-import System.IO (hFlush, stdout)
+import System.IO (hFlush, hPutStrLn, stderr)
 import System.Process (readProcessWithExitCode)
-import Text.Printf (printf)
+import Text.Printf (hPrintf)
 
 import Syntax (Proc, QCircuit, Valuation, freeParams)
-import Compiler (compileTrotterWith)
+import Compiler (Splitting(..), compileSplitWith)
 import Qasm (emit)
 
 --------------------------------------------------------------------------------
@@ -82,9 +85,13 @@ valuationForParams ansatz qs
 -- the supplied valuation and compiled at its own Trotter refinement level;
 -- no arbitrary real literal is inserted into the object language.
 compileAnsatz :: VAnsatz -> [Integer] -> QCircuit
-compileAnsatz ansatz qs =
+compileAnsatz = compileAnsatzWith Lie
+
+-- | 'compileAnsatz' with a choice of splitting for every block.
+compileAnsatzWith :: Splitting -> VAnsatz -> [Integer] -> QCircuit
+compileAnsatzWith splitting ansatz qs =
   mconcat
-    [ compileTrotterWith rho (vbRefinement block) (vbProcess block)
+    [ compileSplitWith splitting rho (vbRefinement block) (vbProcess block)
     | block <- vaBlocks ansatz
     ]
   where
@@ -135,8 +142,11 @@ data VQEResult = VQEResult
   } deriving (Eq, Show)
 
 energyForParams :: Proc -> VAnsatz -> [Integer] -> IO VQEResult
-energyForParams target ansatz qs = do
-  let qc = compileAnsatz ansatz qs
+energyForParams = energyForParamsWith Lie
+
+energyForParamsWith :: Splitting -> Proc -> VAnsatz -> [Integer] -> IO VQEResult
+energyForParamsWith splitting target ansatz qs = do
+  let qc = compileAnsatzWith splitting ansatz qs
   (e, e0) <- energyForCircuit target qc
   pure VQEResult
     { vrParams = qs
@@ -144,14 +154,32 @@ energyForParams target ansatz qs = do
     , vrGroundEnergy = e0
     }
 
+-- | Energies within this tolerance count as tied.  Exact ties (such as the four
+-- optima of the one-edge QAOA grid) differ only by floating-point rounding, which
+-- varies between machines; the search keeps the first of them in grid order.
+-- The tolerance is far above that rounding (below 1e-12 here) and far below any
+-- genuine energy gap in the experiments (at least 1e-6).
+tieTolerance :: Double
+tieTolerance = 1e-9
+
 -- | Exhaustive optimizer over a finite integer grid.  The grid is classical;
 -- every energy query is produced by instantiating and compiling VHamilton.
+-- Among tied energies it keeps the first in grid order, and it prints its
+-- progress to stderr, so stdout holds only the results.
 gridSearch
   :: Proc
   -> VAnsatz
   -> [[Integer]]
   -> IO (VQEResult, [VQEResult])
-gridSearch target ansatz grids = do
+gridSearch = gridSearchWith Lie
+
+gridSearchWith
+  :: Splitting
+  -> Proc
+  -> VAnsatz
+  -> [[Integer]]
+  -> IO (VQEResult, [VQEResult])
+gridSearchWith splitting target ansatz grids = do
   let tuples = sequence grids
       total = length tuples
       interval = max 1 (total `div` 100)
@@ -161,18 +189,18 @@ gridSearch target ansatz grids = do
         -> [Integer]
         -> IO (Int, [VQEResult], Maybe VQEResult)
       step (i0, acc, maybeBest) qs = do
-        result <- energyForParams target ansatz qs
+        result <- energyForParamsWith splitting target ansatz qs
         let i = i0 + 1
             best =
               case maybeBest of
                 Nothing -> result
                 Just old
-                  | vrEnergy result < vrEnergy old -> result
-                  | otherwise                      -> old
+                  | vrEnergy result < vrEnergy old - tieTolerance -> result
+                  | otherwise                                    -> old
             pct = 100.0 * fromIntegral i / fromIntegral total :: Double
 
         when (i == 1 || i `mod` interval == 0 || i == total) $ do
-          printf
+          hPrintf stderr
             "\rVQE progress: %d/%d (%5.1f%%)  current q=%s  E=%.12f  best q=%s  best E=%.12f"
             i
             total
@@ -181,7 +209,7 @@ gridSearch target ansatz grids = do
             (vrEnergy result)
             (show (vrParams best))
             (vrEnergy best)
-          hFlush stdout
+          hFlush stderr
 
         pure (i, result : acc, Just best)
 
@@ -189,7 +217,7 @@ gridSearch target ansatz grids = do
     then error "gridSearch: empty parameter grid"
     else do
       (_, reversedResults, maybeBest) <- foldM step (0, [], Nothing) tuples
-      putStrLn ""
+      hPutStrLn stderr ""
       case maybeBest of
         Nothing -> error "gridSearch: no VQE results"
         Just best -> pure (best, reverse reversedResults)

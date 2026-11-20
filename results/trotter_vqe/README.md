@@ -7,7 +7,8 @@ each level n = 0…4.
 
 Reproduce:
 
-    cabal run trotter-vqe-demo -- 4 0 1 2 3 4                 # summary.log, trotter_grid_r4_n*.csv
+    cabal run -v0 trotter-vqe-demo -- 4 0 1 2 3 4 > results/trotter_vqe/summary.log
+    mv trotter_grid_r4_n*.csv results/trotter_vqe/           # from the project root
     python3 scripts/figures/trotter_vs_exact.py results/trotter_vqe/trotter_grid_r4_n*.csv
                                                              # trotter_vs_exact.txt
 
@@ -21,11 +22,11 @@ a continuous scan alike (`trotter_vs_exact.txt`).
 
 | n | compiled best E_n | at q | program's E there |
 |---|---|---|---|
-| 0 | −1.414 | (2,11)* | −1.414 |
+| 0 | −1.414 | (0,3)* | −1.414 |
 | 1 | **−1.714** | (2,11) | **−1.016** |
-| 2–4 | −1.414 | (0,11)* | −1.414 |
+| 2–4 | −1.414 | (0,3)* | −1.414 |
 
-\* ties: several valuations reach −√2; `trotter_vs_exact.txt` reports (0,3).
+\* ties: several valuations reach −√2; the search reports the first in grid order, (0,3), as does `trotter_vs_exact.txt`.
 
 At n = 1 the compiled circuit √A √B √A √B (A, B the full Z and X turns) is a
 different motion from the program's single turn and reaches below anything

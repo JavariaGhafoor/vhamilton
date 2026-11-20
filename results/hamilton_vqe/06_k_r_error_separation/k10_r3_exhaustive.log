@@ -1,39 +1,24 @@
-Discrete chemistry VQE: DMANH+ upper 4x4 block
-
-Hamiltonian dyadic precision k = 10
-parameter dyadic precision r   = 3
-Trotter refinement n           = 0
-search mode                    = full exhaustive grid
-target-grid candidates         = 64
-q-domain per parameter         = [0,1,2,3]
-
-Ansatz generators:
-  G1 = YI
-  G2 = (IY + ZY)/2 = |0><0| x Y
-  G3 = (IY - ZY)/2 = |1><1| x Y
-  alpha_j = q_j / 2^r
-
 
 VQE progress: 1/64 (  1.6%)  current q=[0,0,0]  E=0.723632812500  best q=[0,0,0]  best E=0.723632812500
 VQE progress: 2/64 (  3.1%)  current q=[0,0,1]  E=0.723632812500  best q=[0,0,0]  best E=0.723632812500
 VQE progress: 3/64 (  4.7%)  current q=[0,0,2]  E=0.723632812500  best q=[0,0,0]  best E=0.723632812500
 VQE progress: 4/64 (  6.2%)  current q=[0,0,3]  E=0.723632812500  best q=[0,0,0]  best E=0.723632812500
 VQE progress: 5/64 (  7.8%)  current q=[0,1,0]  E=0.286132812500  best q=[0,1,0]  best E=0.286132812500
-VQE progress: 6/64 (  9.4%)  current q=[0,1,1]  E=0.286132812500  best q=[0,1,1]  best E=0.286132812500
-VQE progress: 7/64 ( 10.9%)  current q=[0,1,2]  E=0.286132812500  best q=[0,1,2]  best E=0.286132812500
-VQE progress: 8/64 ( 12.5%)  current q=[0,1,3]  E=0.286132812500  best q=[0,1,2]  best E=0.286132812500
+VQE progress: 6/64 (  9.4%)  current q=[0,1,1]  E=0.286132812500  best q=[0,1,0]  best E=0.286132812500
+VQE progress: 7/64 ( 10.9%)  current q=[0,1,2]  E=0.286132812500  best q=[0,1,0]  best E=0.286132812500
+VQE progress: 8/64 ( 12.5%)  current q=[0,1,3]  E=0.286132812500  best q=[0,1,0]  best E=0.286132812500
 VQE progress: 9/64 ( 14.1%)  current q=[0,2,0]  E=0.137695312500  best q=[0,2,0]  best E=0.137695312500
 VQE progress: 10/64 ( 15.6%)  current q=[0,2,1]  E=0.137695312500  best q=[0,2,0]  best E=0.137695312500
-VQE progress: 11/64 ( 17.2%)  current q=[0,2,2]  E=0.137695312500  best q=[0,2,2]  best E=0.137695312500
-VQE progress: 12/64 ( 18.8%)  current q=[0,2,3]  E=0.137695312500  best q=[0,2,3]  best E=0.137695312500
-VQE progress: 13/64 ( 20.3%)  current q=[0,3,0]  E=0.575195312500  best q=[0,2,3]  best E=0.137695312500
-VQE progress: 14/64 ( 21.9%)  current q=[0,3,1]  E=0.575195312500  best q=[0,2,3]  best E=0.137695312500
-VQE progress: 15/64 ( 23.4%)  current q=[0,3,2]  E=0.575195312500  best q=[0,2,3]  best E=0.137695312500
-VQE progress: 16/64 ( 25.0%)  current q=[0,3,3]  E=0.575195312500  best q=[0,2,3]  best E=0.137695312500
-VQE progress: 17/64 ( 26.6%)  current q=[1,0,0]  E=0.377929687500  best q=[0,2,3]  best E=0.137695312500
-VQE progress: 18/64 ( 28.1%)  current q=[1,0,1]  E=0.270409663024  best q=[0,2,3]  best E=0.137695312500
-VQE progress: 19/64 ( 29.7%)  current q=[1,0,2]  E=0.290039062500  best q=[0,2,3]  best E=0.137695312500
-VQE progress: 20/64 ( 31.2%)  current q=[1,0,3]  E=0.383887211976  best q=[0,2,3]  best E=0.137695312500
+VQE progress: 11/64 ( 17.2%)  current q=[0,2,2]  E=0.137695312500  best q=[0,2,0]  best E=0.137695312500
+VQE progress: 12/64 ( 18.8%)  current q=[0,2,3]  E=0.137695312500  best q=[0,2,0]  best E=0.137695312500
+VQE progress: 13/64 ( 20.3%)  current q=[0,3,0]  E=0.575195312500  best q=[0,2,0]  best E=0.137695312500
+VQE progress: 14/64 ( 21.9%)  current q=[0,3,1]  E=0.575195312500  best q=[0,2,0]  best E=0.137695312500
+VQE progress: 15/64 ( 23.4%)  current q=[0,3,2]  E=0.575195312500  best q=[0,2,0]  best E=0.137695312500
+VQE progress: 16/64 ( 25.0%)  current q=[0,3,3]  E=0.575195312500  best q=[0,2,0]  best E=0.137695312500
+VQE progress: 17/64 ( 26.6%)  current q=[1,0,0]  E=0.377929687500  best q=[0,2,0]  best E=0.137695312500
+VQE progress: 18/64 ( 28.1%)  current q=[1,0,1]  E=0.270409663024  best q=[0,2,0]  best E=0.137695312500
+VQE progress: 19/64 ( 29.7%)  current q=[1,0,2]  E=0.290039062500  best q=[0,2,0]  best E=0.137695312500
+VQE progress: 20/64 ( 31.2%)  current q=[1,0,3]  E=0.383887211976  best q=[0,2,0]  best E=0.137695312500
 VQE progress: 21/64 ( 32.8%)  current q=[1,1,0]  E=0.050214125192  best q=[1,1,0]  best E=0.050214125192
 VQE progress: 22/64 ( 34.4%)  current q=[1,1,1]  E=-0.017578125000  best q=[1,1,1]  best E=-0.017578125000
 VQE progress: 23/64 ( 35.9%)  current q=[1,1,2]  E=0.082337605956  best q=[1,1,1]  best E=-0.017578125000
@@ -78,6 +63,21 @@ VQE progress: 61/64 ( 95.3%)  current q=[3,3,0]  E=0.404667700856  best q=[2,0,1
 VQE progress: 62/64 ( 96.9%)  current q=[3,3,1]  E=0.259765625000  best q=[2,0,1]  best E=-0.202148437500
 VQE progress: 63/64 ( 98.4%)  current q=[3,3,2]  E=0.204771769044  best q=[2,0,1]  best E=-0.202148437500
 VQE progress: 64/64 (100.0%)  current q=[3,3,3]  E=0.230468750000  best q=[2,0,1]  best E=-0.202148437500
+Discrete chemistry VQE: DMANH+ upper 4x4 block
+
+Hamiltonian dyadic precision k = 10
+parameter dyadic precision r   = 3
+Trotter refinement n           = 0
+search mode                    = full exhaustive grid
+target-grid candidates         = 64
+q-domain per parameter         = [0,1,2,3]
+
+Ansatz generators:
+  G1 = YI
+  G2 = (IY + ZY)/2 = |0><0| x Y
+  G3 = (IY - ZY)/2 = |1><1| x Y
+  alpha_j = q_j / 2^r
+
 Best discrete VQE result
   best q                     = [2,0,1]
   full VQE energy (scaled)   = -0.202148437500

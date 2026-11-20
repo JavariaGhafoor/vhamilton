@@ -98,3 +98,9 @@ executable trotter-chem-energies
   main-is:          TrotterChemEnergies.hs
   hs-source-dirs:   app
   build-depends:    pih
+
+executable splitting-check
+  import:           warnings, deps
+  main-is:          SplittingCheck.hs
+  hs-source-dirs:   app
+  build-depends:    pih

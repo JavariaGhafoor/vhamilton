@@ -197,8 +197,11 @@ Run these commands from the project root:
 cabal build all
 cabal run vhamilton-demo              # same open term, multiple valuations
 cabal run vqe-demo                   # one-qubit H=X+Z benchmark
-cabal run qaoa-demo -- 3 4 5         # one-layer QAOA, MaxCut on one edge (writes qaoa_grid_r*.csv)
-cabal run trotter-vqe-demo -- 4 0 1 2 # VQE over Z(alpha) || X(beta) at Trotter levels n (writes trotter_grid_r4_n*.csv)
+cabal run qaoa-demo -- 3 4 5         # one-layer QAOA, MaxCut on one edge (writes qaoa_grid_r*.csv here)
+cabal run trotter-vqe-demo -- 4 0 1 2 # VQE over Z(alpha) || X(beta) at Trotter levels n (writes trotter_grid_r4_n*.csv here)
+# The demos write their CSV files into the current directory and print a summary;
+# run them from the project root (they call Python modules under scripts/) and move
+# the files into results/. docs/EXPERIMENT_INDEX.md gives the exact commands.
 cabal test regression --test-show-details=direct
 python3 -m unittest discover -s test -p 'test_*.py' -v
 

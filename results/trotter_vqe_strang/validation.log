@@ -1,0 +1,6 @@
+lie n=0: model vs compiler, 256 energies, max |diff| = 9.5e-14
+lie n=1: model vs compiler, 256 energies, max |diff| = 4.7e-13
+lie n=2: model vs compiler, 256 energies, max |diff| = 5.0e-13
+lie n=3: model vs compiler, 256 energies, max |diff| = 5.0e-13
+lie n=4: model vs compiler, 256 energies, max |diff| = 5.0e-13
+strang n=0: model vs compiler, 256 energies, max |diff| = 4.6e-13

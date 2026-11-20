@@ -16,7 +16,7 @@ Recommended precisions before running VQE
   constructed candidate error  = +8.587203993621e-01 mH
   continuous alpha*            = [0.223045127, 0.229112823, 0.166834170]
   rounded alpha                = [0.250000000, 0.250000000, 0.187500000]
-  details written to           = /Users/jav/PycharmProjects/hamcode_vqe_code_organized/results/hamilton_vqe/05_pre_vqe_precision_selection/precision_target_1p0_mH.json
+  details written to           = /Users/jav/PycharmProjects/vhamilton/results/hamilton_vqe/05_pre_vqe_precision_selection/precision_target_1p0_mH.json
 
 Run the actual compiler-backed VQE only after this selection:
   cabal run chem-vqe -- 5 4 0

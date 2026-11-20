@@ -39,8 +39,8 @@ Cheapest pair meeting non-cancelling error budget <= 0.1 mH
   variational gap      = 2.627578250057e-02 mH
   error budget (sum)   = 9.682003458434e-02 mH
 
-Saved CSV:     /Users/jav/PycharmProjects/hamcode_vqe_code_organized/results/hamilton_vqe/07_exhaustive_k_r_sweep/chem_vqe_sweep.csv
-Saved summary: /Users/jav/PycharmProjects/hamcode_vqe_code_organized/results/hamilton_vqe/07_exhaustive_k_r_sweep/summary.json
-Saved plots:   /Users/jav/PycharmProjects/hamcode_vqe_code_organized/results/hamilton_vqe/07_exhaustive_k_r_sweep/hamilton_error_vs_k.png
-               /Users/jav/PycharmProjects/hamcode_vqe_code_organized/results/hamilton_vqe/07_exhaustive_k_r_sweep/variational_gap_vs_r.png
-               /Users/jav/PycharmProjects/hamcode_vqe_code_organized/results/hamilton_vqe/07_exhaustive_k_r_sweep/total_error_heatmap.png
+Saved CSV:     /Users/jav/PycharmProjects/vhamilton/results/hamilton_vqe/07_exhaustive_k_r_sweep/chem_vqe_sweep.csv
+Saved summary: /Users/jav/PycharmProjects/vhamilton/results/hamilton_vqe/07_exhaustive_k_r_sweep/summary.json
+Saved plots:   /Users/jav/PycharmProjects/vhamilton/results/hamilton_vqe/07_exhaustive_k_r_sweep/hamilton_error_vs_k.png
+               /Users/jav/PycharmProjects/vhamilton/results/hamilton_vqe/07_exhaustive_k_r_sweep/variational_gap_vs_r.png
+               /Users/jav/PycharmProjects/vhamilton/results/hamilton_vqe/07_exhaustive_k_r_sweep/total_error_heatmap.png

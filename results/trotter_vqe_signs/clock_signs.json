@@ -1,0 +1,50 @@
+{
+  "target ground energy": -1.7320508075688772,
+  "rows": [
+    {
+      "program": "both clocks forward (as in the paper)",
+      "best on the r = 4 grid": -1.414213562373095,
+      "at nu": [
+        0,
+        3
+      ],
+      "best on a 256 x 256 scan": -1.414213562373095
+    },
+    {
+      "program": "X clock backward",
+      "best on the r = 4 grid": -1.713363557557144,
+      "at nu": [
+        5,
+        12
+      ],
+      "best on a 256 x 256 scan": -1.731994148716523
+    },
+    {
+      "program": "Z clock backward",
+      "best on the r = 4 grid": -1.7296129964731854,
+      "at nu": [
+        1,
+        3
+      ],
+      "best on a 256 x 256 scan": -1.7319326519494347
+    },
+    {
+      "program": "both clocks backward",
+      "best on the r = 4 grid": -1.4142135623730945,
+      "at nu": [
+        0,
+        5
+      ],
+      "best on a 256 x 256 scan": -1.4142135623730945
+    },
+    {
+      "program": "sequential blocks [Z(a/2), X(b/2), Z(a/2), X(b/2)]",
+      "best on the r = 4 grid": -1.7139416542180097,
+      "at nu": [
+        14,
+        3
+      ],
+      "best on a 256 x 256 scan": -1.7319035897544224
+    }
+  ]
+}

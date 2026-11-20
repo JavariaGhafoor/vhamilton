@@ -27,4 +27,4 @@ k=14 r= 8: q=(56, 60, 39) E=-0.233663404486 Q=47 L=4 grid=2097152
 k=14 r= 9: q=(111, 119, 77) E=-0.233670810044 Q=53 L=4 grid=16777216
 k=14 r=10: q=(223, 238, 155) E=-0.233683926472 Q=53 L=4 grid=134217728
 
-Wrote /Users/jav/PycharmProjects/hamcode_vqe_code_organized/results/hamilton_vqe/12_analytic_direct_precision_scaling/direct_scaling_results.csv
+Wrote /Users/jav/PycharmProjects/vhamilton/results/hamilton_vqe/12_analytic_direct_precision_scaling/direct_scaling_results.csv

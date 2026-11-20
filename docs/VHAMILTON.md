@@ -209,7 +209,7 @@ the language.
 
 These examples do not imply that arbitrary VQE energies are classically
 tractable: the general statevector and exact expectation calculation may be
-exponential in the number of qubits. This project uses small noiseless
+exponential in the number of qubits. This project uses small
 benchmarks to validate the language and compiler.
 
 ## 7. Files and reproduction

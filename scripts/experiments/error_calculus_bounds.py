@@ -89,7 +89,7 @@ def main() -> None:
         r"  tick label style={font=\scriptsize}, label style={font=\footnotesize},",
         r"  legend style={font=\scriptsize, draw=none, fill=white, fill opacity=0.8, text opacity=1}, legend cell align=left]",
         r"\nextgroupplot[xlabel={Hamiltonian precision $k$}, ylabel={mHa}, xtick={4,6,...,14},",
-        r"  title={\footnotesize (a) rounding the target}, ymin=1e-6, ymax=1e2, legend pos=south west]",
+        r"  title={\footnotesize \textbf{(a)} rounding the target}, ymin=1e-6, ymax=1e2, legend pos=south west]",
         r"\addplot[thick, violet, mark=*, mark size=1.6pt] coordinates {"
         + coords((x["k"], abs(x["delta_H_mh"])) for x in ham_rows) + "};",
         r"\addlegendentry{$|\delta_H(k)|$}",
@@ -97,7 +97,7 @@ def main() -> None:
         + coords((x["k"], x["weyl_bound_mh"]) for x in ham_rows) + "};",
         r"\addlegendentry{bound $M2^{-(k+1)}/s$}",
         r"\nextgroupplot[xlabel={clock precision $r$}, xtick={2,...," + str(args.r_max) + "},",
-        r"  title={\footnotesize (b) the grid of clock values}, ymin=1e-4, ymax=1e3,",
+        r"  title={\footnotesize \textbf{(b)} the grid of clock values}, ymin=1e-4, ymax=1e3,",
         r"  legend style={at={(1.04,0.5)}, anchor=west}]",
     ]
     for k in args.k_values:

@@ -33,7 +33,9 @@ for i, path in enumerate(args):
     n = 1 + max(int(x["q_gamma"]) for x in rows)
     c = SIZE / n
     x0 = i * (SIZE + GAP)
-    best = min(rows, key=lambda x: float(x["energy"]))
+    # the first optimum in grid order: exact ties differ only by rounding
+    emin = min(float(x["energy"]) for x in rows)
+    best = next(x for x in rows if float(x["energy"]) <= emin + 1e-9)
     for x in rows:
         g, b, e = int(x["q_gamma"]), int(x["q_beta"]), float(x["energy"])
         out.append(r"\fill[%s] (%.4f,%.4f) rectangle ++(%.4f,%.4f);" % (colour(e), x0 + g * c, b * c, c, c))
@@ -44,12 +46,12 @@ for i, path in enumerate(args):
         bg, bb = int(best["q_gamma"]), int(best["q_beta"])
         out.append(r"\node[star, star points=5, fill=yellow, draw=black, inner sep=1.3pt] at (%.4f,%.4f) {};"
                    % (x0 + (bg + 0.5) * c, (bb + 0.5) * c))
-    out.append(r"\node[above] at (%.4f,%.4f) {$r=%d$: $%d\times%d$};" % (x0 + SIZE / 2, SIZE, r, n, n))
+    out.append(r"\node[above] at (%.4f,%.4f) {\textbf{(%s)} $r=%d$: $%d\times%d$};" % (x0 + SIZE / 2, SIZE, "abcdefgh"[i], r, n, n))
     out.append(r"\node[below] at (%.4f,0) {$\gamma$};" % (x0 + SIZE / 2))
     if i == 0:
         out.append(r"\node[left] at (%.4f,%.4f) {$\beta$};" % (x0, SIZE / 2))
 # colour bar
-xb = len(args) * (SIZE + GAP) - GAP + 0.3
+xb = len(args) * (SIZE + GAP) - GAP + 0.35
 for k in range(16):
     e = -1 + 2 * (k + 0.5) / 16
     out.append(r"\fill[%s] (%.4f,%.4f) rectangle ++(0.22,%.4f);" % (colour(e), xb, k * SIZE / 16, SIZE / 16))

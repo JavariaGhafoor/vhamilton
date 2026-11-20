@@ -6,6 +6,7 @@
 --   segSchedule            -- schedule halving: [a] / 2^n
 --   canonicalSchedule      -- sch(p) / 2^n, extraction and halving composed
 --   schedulePerms          -- all permutations of sch(p) / 2^n         (Rule R1)
+--   strangSchedule         -- symmetric second-order schedule, all 2^n steps
 --
 -- The canonical schedule repeated 2^n times is the Trotter circuit compiled
 -- by Compiler.compileTrotter.
@@ -67,6 +68,36 @@ segSchedule acts n = map (`seg1` n) acts
 
 canonicalSchedule :: Proc -> Natural -> Schedule
 canonicalSchedule p n = segSchedule (sch p) n
+
+--------------------------------------------------------------------------------
+-- Strang schedule
+--
+-- The symmetric second-order product: each of the 2^n steps runs sch(p) at
+-- half the step forwards and then backwards,
+--
+--   S(h) = a_1/2 · a_2/2 ⋯ a_{m-1}/2 · a_m · a_{m-1}/2 ⋯ a_1/2 ,   h = 1/2^n,
+--
+-- where a_j/2 is a_j / 2^{n+1}.  Two adjacent copies of one action are merged
+-- into a single action at the full step, which is exact because an action
+-- commutes with itself: the middle a_m inside a step, and a_1 between steps.
+-- The result is the full circuit schedule (all 2^n steps), not one step.
+-- For m = 2 it runs one more action than the canonical schedule repeated
+-- 2^n times.
+
+strangSchedule :: Proc -> Natural -> Schedule
+strangSchedule p n = case sch p of
+  [a] -> replicate reps (seg1 a n)
+  as  ->
+    let half  = segSchedule as (n + 1)
+        full  = segSchedule as n
+        m     = length as
+        inner = take (m - 2) (drop 1 half)
+        step  = inner ++ [full !! (m - 1)] ++ reverse inner
+    in  [head half]
+          ++ concat (replicate (reps - 1) (step ++ [head full]))
+          ++ step ++ [head half]
+  where
+    reps = 2 ^ (fromIntegral n :: Int) :: Int
 
 --------------------------------------------------------------------------------
 -- Schedule families

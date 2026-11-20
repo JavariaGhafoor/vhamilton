@@ -12,8 +12,10 @@
 --
 -- At precision r the valuation is rho(α) = q/2^r with q ∈ {0,…,2^r-1}.
 --
--- Usage:  trotter-vqe-demo R N1 [N2 ...]
--- Writes  trotter_grid_r<R>_n<N>.csv with columns q_alpha,q_beta,energy.
+-- Usage:  trotter-vqe-demo [lie|strang] R N1 [N2 ...]
+-- Writes  trotter_grid_r<R>_n<N>.csv (lie, the default) or
+--         trotter_grid_strang_r<R>_n<N>.csv (strang),
+-- with columns q_alpha,q_beta,energy.
 module Main where
 
 import Numeric.Natural (Natural)
@@ -23,7 +25,8 @@ import Text.Printf (printf)
 import Syntax
   ( Clifford(..), (·), Proc(..), (∥)
   , BareAction(..), deltaPow, (⊕), Action(..) )
-import VQE (VBlock(..), VAnsatz(..), VQEResult(..), gridSearch)
+import Compiler (Splitting(..))
+import VQE (VBlock(..), VAnsatz(..), VQEResult(..), gridSearchWith)
 
 act :: BareAction -> Proc
 act = Atom . Bare
@@ -42,16 +45,17 @@ block =
   act (DeltaParam 0 "alpha" ⊕ NegDeltaParam 0 "alpha")
     ∥ conj H (DeltaParam 0 "beta" ⊕ NegDeltaParam 0 "beta")
 
-runAt :: Natural -> Natural -> IO ()
-runAt r n = do
+runAt :: Splitting -> Natural -> Natural -> IO ()
+runAt splitting r n = do
   let top = 2 ^ (fromIntegral r :: Int) - 1 :: Integer
       ansatz = VAnsatz
         { vaParamNames = ["alpha", "beta"]
         , vaPrecision  = r
         , vaBlocks     = [VBlock block n]
         }
-  (best, results) <- gridSearch (xFixed ∥ yFixed ∥ zFixed) ansatz [[0 .. top], [0 .. top]]
-  let csv = printf "trotter_grid_r%d_n%d.csv" (fromIntegral r :: Int) (fromIntegral n :: Int) :: String
+  (best, results) <- gridSearchWith splitting (xFixed ∥ yFixed ∥ zFixed) ansatz [[0 .. top], [0 .. top]]
+  let tag = case splitting of { Lie -> ""; Strang -> "strang_" } :: String
+      csv = printf "trotter_grid_%sr%d_n%d.csv" tag (fromIntegral r :: Int) (fromIntegral n :: Int) :: String
   writeFile csv $ unlines $
     "q_alpha,q_beta,energy" :
     [ printf "%d,%d,%.12f" a b (vrEnergy res)
@@ -67,6 +71,10 @@ pair qs     = error ("trotter-vqe-demo: expected two parameters, got " ++ show q
 main :: IO ()
 main = do
   args <- getArgs
-  case map read args of
-    (r : ns@(_ : _)) -> mapM_ (runAt r) ns
-    _ -> error "usage: trotter-vqe-demo R N1 [N2 ...]"
+  let (splitting, rest) = case args of
+        ("strang" : xs) -> (Strang, xs)
+        ("lie" : xs)    -> (Lie, xs)
+        xs              -> (Lie, xs)
+  case map read rest of
+    (r : ns@(_ : _)) -> mapM_ (runAt splitting r) ns
+    _ -> error "usage: trotter-vqe-demo [lie|strang] R N1 [N2 ...]"

@@ -6,6 +6,7 @@
 -- diagonalAngles   -- phase angles of ⟦d⟧_U = exp(-2πi ⟦d⟧_H) for bare actions
 -- compileAction    -- action a to QCircuit, applying conjugation for Conj
 -- compileTrotter   -- Trotter approximation: (⟦sch(p)/2^n⟧_U)^{2^n} → ⟦p⟧_U
+-- compileSplitWith -- the same with a choice of splitting: Lie (first order) or Strang (second order)
 module Compiler where
 
 import Numeric.Natural (Natural)
@@ -18,7 +19,7 @@ import Syntax
   , BareAction(..), Action(..), Schedule, dimBareAction
   , QGate(..), QCircuit(..), oneC
   )
-import Semantics (canonicalSchedule)
+import Semantics (canonicalSchedule, strangSchedule)
 
 -- | Convert a matrix dimension (power of 2) to a qubit count for gate addressing.
 ilog2 :: Natural -> Natural
@@ -112,6 +113,16 @@ compileTrotterWith rho n proc =
 
 compileTrotter :: Natural -> Proc -> QCircuit
 compileTrotter = compileTrotterWith M.empty
+
+-- | How a parallel composition is split into a product at level n:
+-- 'Lie' repeats the canonical schedule 2^n times (first order);
+-- 'Strang' runs Semantics.strangSchedule (symmetric, second order).
+data Splitting = Lie | Strang
+  deriving (Eq, Show)
+
+compileSplitWith :: Splitting -> Valuation -> Natural -> Proc -> QCircuit
+compileSplitWith Lie    rho n proc = compileTrotterWith rho n proc
+compileSplitWith Strang rho n proc = compileScheduleWith rho (strangSchedule proc n)
 
 -- | Compile an arbitrary schedule repeated 2^n times.
 compileScheduleN :: Natural -> Schedule -> QCircuit

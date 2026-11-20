@@ -1,0 +1,20 @@
+VHamilton minimal examples
+
+1. A symbolic process evaluated at two different times
+   p = (δ0^{alpha} ⊕ -δ0^{alpha})
+   free parameters = ["alpha"]
+   rho(alpha)=0.1250 in (δ0^{alpha} ⊕ -δ0^{alpha}), Frobenius=1.570e-16
+   rho(alpha)=0.3750 in (δ0^{alpha} ⊕ -δ0^{alpha}), Frobenius=1.570e-16
+
+2. Non-commuting family: alpha Z || beta X
+   refinement n=0  Frobenius=1.230258
+   refinement n=1  Frobenius=0.518622
+   refinement n=2  Frobenius=0.247818
+   refinement n=3  Frobenius=0.122515
+   refinement n=4  Frobenius=0.061085
+
+3. Commuting/single-interaction family: gamma ZZ
+   refinement n=0  Frobenius=0.000000
+   refinement n=1  Frobenius=0.000000
+   refinement n=2  Frobenius=0.000000
+   refinement n=3  Frobenius=0.000000

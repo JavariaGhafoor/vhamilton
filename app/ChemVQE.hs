@@ -219,8 +219,10 @@ evaluateCandidates label target blocks candidates = do
               case maybeBest of
                 Nothing -> result
                 Just old
-                  | vrEnergy result < vrEnergy old -> result
-                  | otherwise                      -> old
+                  -- ties within 1e-9, which differ only by rounding, keep the
+                  -- first in grid order, as VQE.gridSearch does
+                  | vrEnergy result < vrEnergy old - 1e-9 -> result
+                  | otherwise                             -> old
             pct = 100.0 * fromIntegral i / fromIntegral total :: Double
 
         printf
