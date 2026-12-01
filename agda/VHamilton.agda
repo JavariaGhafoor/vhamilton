@@ -261,8 +261,8 @@ ZZ-coef = refl
 
 ------------------------------------------------------------------------
 -- Example: fusing the two controlled blocks of the chemistry ansatz.
--- Two clocks α₂, α₃ (both with subscript r).  CY(α₂) turns the second
--- qubit about Y on the |0⟩ branch of the first, CY̅(α₃) on the |1⟩
+-- Two clocks α₂, α₃ (both with subscript r).  C̅Y(α₂) turns the second
+-- qubit about Y on the |0⟩ branch of the first, CY(α₃) on the |1⟩
 -- branch; Mux(α₂,α₃) does both in one action.
 α₂ α₃ : Fin 2
 α₂ = zero
@@ -271,30 +271,30 @@ ZZ-coef = refl
 SH₂ : Cliff 2
 SH₂ = I₁ ⊗ (S · H)
 
-CY CY̅ Mux : Proc 2 2
-CY  = act (conj SH₂ (bare ((leaf (δ^ α₂) ⊕ leaf (-δ^ α₂)) ⊕ (leaf zer ⊕ leaf zer))))
-CY̅  = act (conj SH₂ (bare ((leaf zer ⊕ leaf zer) ⊕ (leaf (δ^ α₃) ⊕ leaf (-δ^ α₃)))))
+C̅Y CY Mux : Proc 2 2
+C̅Y  = act (conj SH₂ (bare ((leaf (δ^ α₂) ⊕ leaf (-δ^ α₂)) ⊕ (leaf zer ⊕ leaf zer))))
+CY  = act (conj SH₂ (bare ((leaf zer ⊕ leaf zer) ⊕ (leaf (δ^ α₃) ⊕ leaf (-δ^ α₃)))))
 Mux = act (conj SH₂ (bare ((leaf (δ^ α₂) ⊕ leaf (-δ^ α₂)) ⊕ (leaf (δ^ α₃) ⊕ leaf (-δ^ α₃)))))
 
 -- Conjugation moves the second Pauli, so here both Paulis are split:
 -- one refl clause per Pauli string, 16 in all.
-Mux≃CY∥CY̅ : Mux ≃ (CY ∥ CY̅)
-Mux≃CY∥CY̅ (𝟙 ∷ 𝟙 ∷ []) = refl
-Mux≃CY∥CY̅ (𝟙 ∷ X ∷ []) = refl
-Mux≃CY∥CY̅ (𝟙 ∷ Y ∷ []) = refl
-Mux≃CY∥CY̅ (𝟙 ∷ Z ∷ []) = refl
-Mux≃CY∥CY̅ (X ∷ 𝟙 ∷ []) = refl
-Mux≃CY∥CY̅ (X ∷ X ∷ []) = refl
-Mux≃CY∥CY̅ (X ∷ Y ∷ []) = refl
-Mux≃CY∥CY̅ (X ∷ Z ∷ []) = refl
-Mux≃CY∥CY̅ (Y ∷ 𝟙 ∷ []) = refl
-Mux≃CY∥CY̅ (Y ∷ X ∷ []) = refl
-Mux≃CY∥CY̅ (Y ∷ Y ∷ []) = refl
-Mux≃CY∥CY̅ (Y ∷ Z ∷ []) = refl
-Mux≃CY∥CY̅ (Z ∷ 𝟙 ∷ []) = refl
-Mux≃CY∥CY̅ (Z ∷ X ∷ []) = refl
-Mux≃CY∥CY̅ (Z ∷ Y ∷ []) = refl
-Mux≃CY∥CY̅ (Z ∷ Z ∷ []) = refl
+Mux≃C̅Y∥CY : Mux ≃ (C̅Y ∥ CY)
+Mux≃C̅Y∥CY (𝟙 ∷ 𝟙 ∷ []) = refl
+Mux≃C̅Y∥CY (𝟙 ∷ X ∷ []) = refl
+Mux≃C̅Y∥CY (𝟙 ∷ Y ∷ []) = refl
+Mux≃C̅Y∥CY (𝟙 ∷ Z ∷ []) = refl
+Mux≃C̅Y∥CY (X ∷ 𝟙 ∷ []) = refl
+Mux≃C̅Y∥CY (X ∷ X ∷ []) = refl
+Mux≃C̅Y∥CY (X ∷ Y ∷ []) = refl
+Mux≃C̅Y∥CY (X ∷ Z ∷ []) = refl
+Mux≃C̅Y∥CY (Y ∷ 𝟙 ∷ []) = refl
+Mux≃C̅Y∥CY (Y ∷ X ∷ []) = refl
+Mux≃C̅Y∥CY (Y ∷ Y ∷ []) = refl
+Mux≃C̅Y∥CY (Y ∷ Z ∷ []) = refl
+Mux≃C̅Y∥CY (Z ∷ 𝟙 ∷ []) = refl
+Mux≃C̅Y∥CY (Z ∷ X ∷ []) = refl
+Mux≃C̅Y∥CY (Z ∷ Y ∷ []) = refl
+Mux≃C̅Y∥CY (Z ∷ Z ∷ []) = refl
 
 -- The fused block in the Pauli basis: (α₂+α₃)/2 on I⊗Y, (α₂−α₃)/2 on Z⊗Y.
 Mux-IY : coef ⟦ Mux ⟧ (𝟙 ∷ Y ∷ []) ≡ half (unit α₂ (+ 1 / 1) ⊞ unit α₃ (+ 1 / 1))
