@@ -180,6 +180,7 @@ test/                Haskell/Python regression tests
 scripts/             independent Python semantics, chemistry, VQE, experiments
 docs/                language, experiments, chemistry and optimization guides
 results/             recorded experiment outputs
+agda/                Agda proofs (VHamilton.agda; see agda/README.md)
 vhamilton.cabal      Cabal project definition
 requirements.txt     Python requirements
 ```
@@ -190,6 +191,12 @@ For the step-by-step language change, see
 changes, see [`CHANGES_VHAMILTON.md`](CHANGES_VHAMILTON.md).
 
 ## 6. Build, tests, and experiments
+
+Requirements: GHC 9.4.8 or later with `cabal` (with GHC 9.4.7, see the build note
+in [`docs/EXPERIMENT_INDEX.md`](docs/EXPERIMENT_INDEX.md)); Python 3.9 or later
+with the packages in `requirements.txt`, on the `PATH` as `python3`, since the
+compiler calls Python modules under `scripts/`; and, for the proofs, Agda 2.6.3
+with agda-stdlib 1.7.3.
 
 Run these commands from the project root:
 
@@ -220,10 +227,11 @@ Output artifacts live in `results/hamilton/` and
 [`docs/EXPERIMENT_RUN_ORDER.md`](docs/EXPERIMENT_RUN_ORDER.md) for the precise
 run sequence and destinations.
 
-**Validation status:** Python/NumPy/SciPy denotational tests were run during
-the minimal-syntax update. This environment lacked GHC/Cabal and Qiskit, so
-Haskell compilation and end-to-end circuit-backed VQE execution require
-verification in a configured environment. This documentation revision does
-not claim additional successful end-to-end runs.
+**Validation status:** The recorded results were produced on macOS (Apple
+silicon) with GHC 9.4.8, Python 3.9.6, Qiskit 2.2.3, qiskit-qasm3-import 0.6.0,
+NumPy 2.0.2 and SciPy 1.13.1. They were rerun on x86-64 Linux, once with
+Qiskit 2.6 and once with the versions above, and agree up to floating-point
+rounding; [`results/reproduction/README.md`](results/reproduction/README.md)
+lists what was compared and every difference found.
 
 See `docs/EXPERIMENT_INDEX.md` for the command behind each recorded figure and number.
