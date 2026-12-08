@@ -1,6 +1,6 @@
 cabal-version:      2.4
 name:               vhamilton
-version:            0.1.0.0
+version:            1.0.0.0
 synopsis:           VHamilton: variational quantum programs with open clocks
 description:        Generate and compare circuit families from Hamiltonians
 license:            BSD-3-Clause
