@@ -20,6 +20,7 @@ results/
 │   ├── 05_chemistry_dyadic_error/
 │   └── 06_chemistry_trotter_convergence/
 └── chemistry/     chemistry benchmark of sections 7 and 8
+    ├── examples/
     ├── calibration/
     ├── regression/
     ├── target/
