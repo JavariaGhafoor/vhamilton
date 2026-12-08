@@ -1,6 +1,8 @@
-numpy
-scipy
-qiskit
-qiskit_qasm3_import
+# Results were produced with Python 3.9.6, Qiskit 2.2.3, qiskit-qasm3-import 0.6.0,
+# NumPy 2.0.2 and SciPy 1.13.1, and also with Python 3.13 and Qiskit 2.6.2.
+numpy>=2.0.2
+scipy>=1.13.1
+qiskit>=2.2.3,<2.7
+qiskit_qasm3_import>=0.6.0
 matplotlib
 mpmath

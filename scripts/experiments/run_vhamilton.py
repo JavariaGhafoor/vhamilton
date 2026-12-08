@@ -224,7 +224,8 @@ def run_one(name: str, base: Path) -> None:
         ref_q = json.loads(m.group(1)) if m else None
         rows = [{"method": "exhaustive_reference", "queries": 262144, "best_q": ref_q,
                  "reference_grid": 262144, "reduction": 1.0}]
-        for mode, label in [("refine", "full_dyadic_beam"), ("coordinate", "coordinate_beam"), ("direct", "analytic_direct")]:
+        for mode, label in [("refine", "full_dyadic_beam"), ("analytic", "analytic"),
+                            ("coordinate", "coordinate_beam"), ("direct", "analytic_direct")]:
             row = chem_run(14, 7, 0, mode, out, label)
             rows.append({"method": label, "queries": row["queries"], "best_q": row["best_q"],
                          "reference_grid": row["reference_grid"], "reduction": row["reduction"]})

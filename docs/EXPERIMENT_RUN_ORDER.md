@@ -143,8 +143,8 @@ python -m scripts.experiments.run_vhamilton
    ```bash
    python -m scripts.experiments.run_vhamilton --only search
    ```
-   Runs independent exhaustive NumPy reference plus `refine`, `coordinate`, and
-   `direct` compiler-backed searches.
+   Runs independent exhaustive NumPy reference plus `refine`, `analytic`,
+   `coordinate`, and `direct` compiler-backed searches (steps 1–5 of the paper).
    Results: `results/chemistry/search/`
    - raw logs for every method
    - `search_method_comparison.csv`

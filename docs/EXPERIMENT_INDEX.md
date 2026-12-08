@@ -17,8 +17,7 @@ repository's root; the energy oracle needs the Python packages in
 | Lie against Strang splitting for the Trotter run | `python3 scripts/experiments/splitting.py results/trotter results/strang` (see `COMMAND.txt` there) | `results/strang/comparison.csv`, `validation.log`, `model_grid_*_r4_n*.csv` |
 | Compiled Lie and Strang circuits against matrix products | `python3 -m unittest discover -s test -p 'test_splitting.py' -v` | test output |
 | Program's best energy for each choice of clock signs | `python3 scripts/experiments/clock_signs.py results/signs` | `results/signs/clock_signs.json` |
-| Chemistry search staircase: exhaustive / refine / coordinate / analytic-direct | see `results/chemistry/search/COMMAND_*.txt` | `search_method_comparison.csv` and logs |
-| Chemistry search staircase: analytic with coarse seed (128 queries) | `cabal run chem-vqe -- 14 7 0 analytic` | `results/chemistry/search/analytic.log` |
+| Chemistry search staircase: exhaustive / refine / analytic / coordinate / analytic-direct | `python -m scripts.experiments.run_vhamilton --only search` (see `results/chemistry/search/COMMAND_*.txt`) | `search_method_comparison.csv` and logs |
 | Chemistry precision scaling and validation numbers | (existing experiments) | `results/chemistry/10_*`, `11_*`, `12_*` |
 
 ## New executables
