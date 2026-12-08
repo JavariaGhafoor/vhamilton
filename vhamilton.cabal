@@ -4,6 +4,8 @@ version:            0.1.0.0
 synopsis:           VHamilton: variational quantum programs with open clocks
 description:        Generate and compare circuit families from Hamiltonians
 license:            BSD-3-Clause
+license-file:       LICENSE
+copyright:          2026 Javaria Ghafoor and Amr Sabry
 author:             Javaria Ghafoor, Amr Sabry
 maintainer:         Javaria Ghafoor <jghafoor@iu.edu>
 build-type:         Simple

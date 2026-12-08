@@ -183,6 +183,7 @@ results/             recorded experiment outputs
 agda/                Agda proofs (VHamilton.agda; see agda/README.md)
 vhamilton.cabal      Cabal project definition
 requirements.txt     Python requirements
+LICENSE              BSD 3-Clause license
 ```
 
 For a guide to individual files, see [`docs/FILE_GUIDE.md`](docs/FILE_GUIDE.md).
@@ -235,3 +236,7 @@ rounding; [`results/reproduction/README.md`](results/reproduction/README.md)
 lists what was compared and every difference found.
 
 See `docs/EXPERIMENT_INDEX.md` for the command behind each recorded figure and number.
+
+## License
+
+BSD 3-Clause; see [`LICENSE`](LICENSE). Copyright (c) 2026, Javaria Ghafoor and Amr Sabry.
