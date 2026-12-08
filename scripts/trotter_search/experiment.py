@@ -3,7 +3,7 @@ dimension.
 
 Usage: python3 -m scripts.trotter_search.experiment [controlled|pair]
 
-Example "pair" (results/trotter_pair): one generator per clock,
+Example "pair" (results/pair): one generator per clock,
 
     [ α1 YI ∥ α2 ZY ]  at level n     (YI and ZY anticommute)
     [ α3 IY ]          at level 0     (IY commutes with both: exact, run once)
@@ -55,7 +55,7 @@ EXAMPLES = {
     "controlled": (parallel_ansatz, [[-1, 1], [-1, 0, 1], [-1, 0, 1]], [True, True, True],
                    "results/trotter_search"),
     "pair": (pair_ansatz, [[-1, 1], [-1, 1], [-1, 1]], [True, True, False],
-             "results/trotter_pair"),
+             "results/pair"),
 }
 NAME = sys.argv[1] if __name__ == "__main__" and len(sys.argv) > 1 else "controlled"
 ANSATZ, EIGS, REPEATED, OUT = EXAMPLES[NAME]

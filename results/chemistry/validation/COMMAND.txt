@@ -1,0 +1,1 @@
+.venv/bin/python -m scripts.experiments.validate_analytic_direct --experiment validation --out-dir results/chemistry/validation

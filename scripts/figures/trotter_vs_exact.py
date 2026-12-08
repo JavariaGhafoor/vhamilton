@@ -7,7 +7,7 @@ exact energy of that same valuation, the gap between compiled and exact
 landscapes, and how many compiled energies fall below the exact family's
 minimum (which only compilation error can produce).
 
-Usage: python3 trotter_vs_exact.py results/trotter_vqe/trotter_grid_r4_n*.csv
+Usage: python3 trotter_vs_exact.py results/trotter/trotter_grid_r4_n*.csv
 """
 import csv
 import re

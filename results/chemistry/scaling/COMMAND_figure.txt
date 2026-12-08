@@ -1,0 +1,1 @@
+python -m scripts.experiments.direct_scaling_figure --csv results/chemistry/scaling/direct_scaling_results.csv --out results/chemistry/scaling/direct_scaling.tex

@@ -1,0 +1,1 @@
+python -m scripts.experiments.check_coordinate_minima --matrix results/chemistry/validation/direct_validation_matrix.csv

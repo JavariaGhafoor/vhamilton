@@ -180,7 +180,7 @@ test/                Haskell/Python regression tests
 scripts/             independent Python semantics, chemistry, VQE, experiments
 docs/                language, experiments, chemistry and optimization guides
 results/             recorded experiment outputs
-pih.cabal            Cabal project definition
+vhamilton.cabal      Cabal project definition
 requirements.txt     Python requirements
 ```
 
@@ -211,12 +211,12 @@ cabal run chem-vqe -- 14 7 0 direct
 
 # Reproducible recorded experiment sequences
 python3 -m scripts.experiments.run_hamilton
-python3 -m scripts.experiments.run_hamilton_vqe
+python3 -m scripts.experiments.run_vhamilton
 python3 -m scripts.experiments.run_all_experiments
 ```
 
 Output artifacts live in `results/hamilton/` and
-`results/hamilton_vqe/`. See
+`results/chemistry/`. See
 [`docs/EXPERIMENT_RUN_ORDER.md`](docs/EXPERIMENT_RUN_ORDER.md) for the precise
 run sequence and destinations.
 

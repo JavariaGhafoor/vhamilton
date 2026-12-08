@@ -1,0 +1,1 @@
+.venv/bin/python -m scripts.vqe.verify_chem_vqe 14 7

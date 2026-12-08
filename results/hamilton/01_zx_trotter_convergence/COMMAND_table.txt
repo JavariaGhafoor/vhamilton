@@ -1,1 +1,1 @@
-cabal run gen-tables -- /Users/jav/PycharmProjects/vhamilton/results/hamilton/01_zx_trotter_convergence zx-conv
+cabal run gen-tables -- results/hamilton/01_zx_trotter_convergence zx-conv

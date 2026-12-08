@@ -1,0 +1,3 @@
+# from the project root: the demo writes its CSV files into the current directory
+cabal run -v0 qaoa-demo -- 3 4 5 > results/qaoa/summary.log
+mv qaoa_grid_r*.csv results/qaoa/

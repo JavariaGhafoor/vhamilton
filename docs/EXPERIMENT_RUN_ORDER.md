@@ -1,4 +1,4 @@
-# Experiment run order: Hamilton, then Hamilton-VQE
+# Experiment run order: Hamilton, then VHamilton
 
 Run all commands from the project root with the Python environment activated.
 The canonical runners persist every recorded numerical result under `results/`.
@@ -64,74 +64,74 @@ same numbered result folders rather than existing only in terminal output.
 
 ---
 
-## B. Hamilton-VQE experiments, in reproducibility order
+## B. VHamilton experiments, in reproducibility order
 
 0. **VHamilton minimal language examples** — open process instantiation, Trotter refinement, and a commuting exact case.
    ```bash
-   python -m scripts.experiments.run_hamilton_vqe --only 00_vhamilton_minimal_examples
+   python -m scripts.experiments.run_vhamilton --only examples
    ```
-   Results: `results/hamilton_vqe/00_vhamilton_minimal_examples/vhamilton_demo.log`
+   Results: `results/chemistry/examples/vhamilton_demo.log`
 
-Run the full Hamilton-VQE sequence:
+Run the full VHamilton sequence:
 
 ```bash
-python -m scripts.experiments.run_hamilton_vqe
+python -m scripts.experiments.run_vhamilton
 ```
 
 1. **One-qubit `X+Z` calibration**
    ```bash
-   python -m scripts.experiments.run_hamilton_vqe --only 01_one_qubit_calibration
+   python -m scripts.experiments.run_vhamilton --only calibration
    ```
    Expected checkpoint: `q*=5`, `E=-sqrt(2)`.
-   Results: `results/hamilton_vqe/01_one_qubit_calibration/vqe_demo.log`
+   Results: `results/chemistry/calibration/vqe_demo.log`
 
 2. **Compiler/regression validation**
    ```bash
-   python -m scripts.experiments.run_hamilton_vqe --only 02_compiler_regression
+   python -m scripts.experiments.run_vhamilton --only regression
    ```
-   Results: `results/hamilton_vqe/02_compiler_regression/regression.log`
+   Results: `results/chemistry/regression/regression.log`
 
 3. **DMANH+ chemistry target, Pauli decomposition, identity metadata**
    ```bash
-   python -m scripts.experiments.run_hamilton_vqe --only 03_chemistry_target_and_identity
+   python -m scripts.experiments.run_vhamilton --only target
    ```
-   Results: `results/hamilton_vqe/03_chemistry_target_and_identity/`
+   Results: `results/chemistry/target/`
    - `physical_pauli_decomposition.csv`
    - `chemistry_target_metadata.json`
    - `dyadic_decomposition_k14.json`
 
 4. **Current ansatz has no active Trotter error**
    ```bash
-   python -m scripts.experiments.run_hamilton_vqe --only 04_current_ansatz_trotter_invariance
+   python -m scripts.experiments.run_vhamilton --only levels
    ```
    Runs `(k,r)=(10,3)` for `n=0,1,2` with exhaustive search and stores all logs plus
    `trotter_invariance_summary.csv`.
 
 5. **Pre-VQE precision selection**
    ```bash
-   python -m scripts.experiments.run_hamilton_vqe --only 05_pre_vqe_precision_selection
+   python -m scripts.experiments.run_vhamilton --only precision
    ```
    Targets: `1, 0.1, 0.05, 0.01, 0.005, 0.001 mH`.
-   Results: `results/hamilton_vqe/05_pre_vqe_precision_selection/`
+   Results: `results/chemistry/precision/`
    - one full predictor JSON per target
    - one log per target
    - `precision_selection_table.csv` containing the selected precisions
 
 6. **Separate Hamiltonian precision `k` from parameter precision `r`**
    ```bash
-   python -m scripts.experiments.run_hamilton_vqe --only 06_k_r_error_separation
+   python -m scripts.experiments.run_vhamilton --only separation
    ```
    Runs `(10,3)` exhaustive and `(10,5)` analytic-direct.
-   Results: `results/hamilton_vqe/06_k_r_error_separation/`
+   Results: `results/chemistry/separation/`
    - raw compiler-backed logs
    - `k_r_separation_summary.csv`
 
 7. **Full exhaustive `(k,r)` benchmark sweep**: data for the error figures.
    ```bash
-   python -m scripts.experiments.run_hamilton_vqe --only 07_exhaustive_k_r_sweep
+   python -m scripts.experiments.run_vhamilton --only sweep
    ```
    Range: `k=3..12`, `r=2..6`, conservative target `0.1 mH`.
-   Results: `results/hamilton_vqe/07_exhaustive_k_r_sweep/`
+   Results: `results/chemistry/sweep/`
    - `chem_vqe_sweep.csv`
    - `summary.json`
    - `hamilton_error_vs_k.png`
@@ -141,36 +141,36 @@ python -m scripts.experiments.run_hamilton_vqe
 
 8. **Search-method comparison at `(k,r)=(14,7)`**
    ```bash
-   python -m scripts.experiments.run_hamilton_vqe --only 08_search_method_comparison
+   python -m scripts.experiments.run_vhamilton --only search
    ```
    Runs independent exhaustive NumPy reference plus `refine`, `coordinate`, and
    `direct` compiler-backed searches.
-   Results: `results/hamilton_vqe/08_search_method_comparison/`
+   Results: `results/chemistry/search/`
    - raw logs for every method
    - `search_method_comparison.csv`
    - `search_query_comparison.png`
 
 9. **Harmonic-fit conditioning** — conditioning analysis preceding the experimental results.
    ```bash
-   python -m scripts.experiments.run_hamilton_vqe --only 09_harmonic_fit_conditioning
+   python -m scripts.experiments.run_vhamilton --only conditioning
    ```
-   Results: `results/hamilton_vqe/09_harmonic_fit_conditioning/harmonic_fit_conditioning.json`
+   Results: `results/chemistry/conditioning/harmonic_fit_conditioning.json`
 
 10. **Representative analytic-direct runs**
     ```bash
-    python -m scripts.experiments.run_hamilton_vqe --only 10_analytic_direct_representative
+    python -m scripts.experiments.run_vhamilton --only direct
     ```
     Runs `(10,5)`, `(14,7)`, `(14,10)`.
-    Results: `results/hamilton_vqe/10_analytic_direct_representative/`
+    Results: `results/chemistry/direct/`
     - three compiler-backed logs
     - `analytic_direct_representative.csv`
 
 11. **Systematic analytic-direct vs exhaustive validation**
     ```bash
-    python -m scripts.experiments.run_hamilton_vqe --only 11_analytic_direct_global_validation
+    python -m scripts.experiments.run_vhamilton --only validation
     ```
     Range: `k=3..12`, `r=4,5,6` (30 cases).
-    Results: `results/hamilton_vqe/11_analytic_direct_global_validation/`
+    Results: `results/chemistry/validation/`
     - `direct_validation_matrix.csv`
     - `validation_summary_table.csv`
     - `direct_validation_heatmap.png`
@@ -178,10 +178,10 @@ python -m scripts.experiments.run_hamilton_vqe
 
 12. **Observed direct-search query/sweep scaling**
     ```bash
-    python -m scripts.experiments.run_hamilton_vqe --only 12_analytic_direct_precision_scaling
+    python -m scripts.experiments.run_vhamilton --only scaling
     ```
     Range: `k in {8,10,14}`, `r=4..10`.
-    Results: `results/hamilton_vqe/12_analytic_direct_precision_scaling/`
+    Results: `results/chemistry/scaling/`
     - `direct_scaling_results.csv`
     - `direct_queries_vs_r.png`
     - `direct_sweeps_vs_r.png`
@@ -189,7 +189,7 @@ python -m scripts.experiments.run_hamilton_vqe
 
 ### Full experiment sequence
 
-To run Hamilton first and then Hamilton-VQE in one shot:
+To run Hamilton first and then VHamilton in one shot:
 
 ```bash
 python -m scripts.experiments.run_all_experiments

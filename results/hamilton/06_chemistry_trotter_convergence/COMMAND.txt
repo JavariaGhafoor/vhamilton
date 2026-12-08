@@ -1,1 +1,1 @@
-cabal run gen-tables -- /Users/jav/PycharmProjects/vhamilton/results/hamilton/06_chemistry_trotter_convergence chem-trotter
+cabal run gen-tables -- results/hamilton/06_chemistry_trotter_convergence chem-trotter

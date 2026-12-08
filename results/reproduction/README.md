@@ -14,9 +14,9 @@ Every results folder was regenerated from a clean checkout of this branch, on a 
 | 07 | Exhaustive (k,r) sweep, 50 rows: within 2e-14. |
 | 08 | Step 1 (exhaustive) and step 4 (fitted search from a coarse seed, 128 queries): identical. |
 | 11, 12 | Validation (30 settings) and scaling (21 runs): within 6e-17. |
-| `qaoa_one_edge` | All three grids: identical. |
-| `trotter_vqe` | Levels 0–3: all 256 energies identical per level. Level 4 was stopped at 158/256 by a time limit; all 80 logged energies match. An independent NumPy model of the Trotter circuit reproduces all five committed grids (levels 0–4) to 5e-13, the CSV rounding. |
-| `trotter_pair` | `run.log` and all four CSVs: bit-identical. |
+| `qaoa` | All three grids: identical. |
+| `trotter` | Levels 0–3: all 256 energies identical per level. Level 4 was stopped at 158/256 by a time limit; all 80 logged energies match. An independent NumPy model of the Trotter circuit reproduces all five committed grids (levels 0–4) to 5e-13, the CSV rounding. |
+| `pair` | `run.log` and all four CSVs: bit-identical. |
 
 ## Differences caused by exact ties
 

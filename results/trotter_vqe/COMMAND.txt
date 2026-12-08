@@ -1,3 +1,0 @@
-# from the project root: the demo writes its CSV files into the current directory
-cabal run -v0 trotter-vqe-demo -- 4 0 1 2 3 4 > results/trotter_vqe/summary.log
-mv trotter_grid_r4_n*.csv results/trotter_vqe/

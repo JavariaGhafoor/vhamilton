@@ -59,7 +59,7 @@ numbers below are from the ports, so they compare like with like.
   valuation of the parallel program it is 2.1 mHa off, more than chemical
   accuracy (1.6 mHa).
 * At canon n = 1, 2 the compiled optimum lies 0.005 mHa *below* anything the
-  program denotes (the effect seen in `trotter_vqe`, small here).
+  program denotes (the effect seen in `trotter`, small here).
 * With the symmetric schedule the landscape error falls ≈4× per level instead
   of ≈2×, and the program's optimum is reached at n = 3 instead of n = 5.
 

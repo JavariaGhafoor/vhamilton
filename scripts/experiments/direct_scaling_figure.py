@@ -1,12 +1,12 @@
 """pgfplots figure of analytic-direct cost against clock precision r, from
-results/hamilton_vqe/12_analytic_direct_precision_scaling/direct_scaling_results.csv:
+results/chemistry/scaling/direct_scaling_results.csv:
 (a) energy queries Q against the size 2^{3(r-1)} of the one-period grid;
 (b) coordinate sweeps L, with the per-sweep query bound Q <= 1 + 16 L checked.
 
 Usage:
   python -m scripts.experiments.direct_scaling_figure \
-    --csv results/hamilton_vqe/12_analytic_direct_precision_scaling/direct_scaling_results.csv \
-    --out results/hamilton_vqe/12_analytic_direct_precision_scaling/direct_scaling.tex
+    --csv results/chemistry/scaling/direct_scaling_results.csv \
+    --out results/chemistry/scaling/direct_scaling.tex
 """
 import argparse
 import csv

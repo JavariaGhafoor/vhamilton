@@ -1,1 +1,1 @@
-cabal run gen-tables -- /Users/jav/PycharmProjects/vhamilton/results/hamilton/05_chemistry_dyadic_error dyadic-error
+cabal run gen-tables -- results/hamilton/05_chemistry_dyadic_error dyadic-error

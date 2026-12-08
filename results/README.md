@@ -1,30 +1,46 @@
 # Results
 
-Outputs are split by experiment suite and numbered in run order:
+The paper's results are in directories named by the key the paper cites them with
+(table 6 of the paper lists every key). The Hamilton reproductions are numbered in
+run order; the run order of the VHamilton experiments is in
+`docs/EXPERIMENT_RUN_ORDER.md`.
 
 ```text
 results/
-├── hamilton/
+├── qaoa/          QAOA on one edge
+├── trotter/       noncommuting block, Lie splitting
+├── strang/        the same block, Strang splitting
+├── signs/         the same block, clock signs
+├── pair/          noncommuting pair and a free clock
+├── hamilton/      reproductions of the Hamilton paper
 │   ├── 01_zx_trotter_convergence/
 │   ├── 02_zx_schedule_orderings/
 │   ├── 03_zxy_schedule_orderings/
 │   ├── 04_zz_commuting_exact/
 │   ├── 05_chemistry_dyadic_error/
 │   └── 06_chemistry_trotter_convergence/
-└── hamilton_vqe/
-    ├── 01_one_qubit_calibration/
-    ├── 02_compiler_regression/
-    ├── 03_chemistry_target_and_identity/
-    ├── 04_current_ansatz_trotter_invariance/
-    ├── 05_pre_vqe_precision_selection/
-    ├── 06_k_r_error_separation/
-    ├── 07_exhaustive_k_r_sweep/
-    ├── 08_search_method_comparison/
-    ├── 09_harmonic_fit_conditioning/
-    ├── 10_analytic_direct_representative/
-    ├── 11_analytic_direct_global_validation/
-    └── 12_analytic_direct_precision_scaling/
+└── chemistry/     chemistry benchmark of sections 7 and 8
+    ├── calibration/
+    ├── regression/
+    ├── target/
+    ├── levels/
+    ├── precision/
+    ├── separation/
+    ├── sweep/
+    ├── search/
+    ├── conditioning/
+    ├── direct/
+    ├── validation/
+    ├── scaling/
+    ├── bounds/
+    └── exhaustive/
 ```
+
+`dyadic_vs_float/`, `trotter_search/`, `reproduction/` and `figures/` hold
+supporting material that the paper does not cite directly.
+
+The directories were renamed after the runs; raw logs keep the paths they were
+run with (`results/hamilton_vqe/NN_...`, `results/trotter_vqe`, and so on).
 
 Use the runners in `scripts/experiments/`. Each runner stores the exact command,
 raw log, and structured/plot output needed by the corresponding result.

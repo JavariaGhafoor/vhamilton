@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check qaoa-demo output against the closed form E = sin(4*pi*gamma) * sin(8*pi*beta).
 
-Usage: python3 verify_qaoa_closed_form.py results/qaoa_one_edge/qaoa_grid_r*.csv
+Usage: python3 verify_qaoa_closed_form.py results/qaoa/qaoa_grid_r*.csv
 The grid file name gives the precision r; valuations are q / 2^r.
 """
 import csv

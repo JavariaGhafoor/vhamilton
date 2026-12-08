@@ -50,7 +50,7 @@
 - `scripts/experiments/chem_vqe_sweep.py` — fast matrix-semantic k/r sweep.
 - `scripts/experiments/validate_analytic_direct.py` — global-optimum validation matrix and query-scaling experiments.
 - `results/hamilton/` — Hamilton outputs, numbered in run order.
-- `results/hamilton_vqe/` — Hamilton-VQE outputs, numbered in run order.
+- `results/chemistry/` — chemistry benchmark outputs, one directory per result, named by the key the paper cites it with.
 
 ## Documentation
 
@@ -65,8 +65,8 @@
 ## Experiment runners
 
 - `scripts/experiments/run_hamilton.py` — reproduces the Hamilton numerical and figure artifacts in run order and writes them to `results/hamilton/`.
-- `scripts/experiments/run_hamilton_vqe.py` — reproduces the Hamilton-VQE experiments in run order and writes them to `results/hamilton_vqe/`.
-- `scripts/experiments/run_all_experiments.py` — runs the Hamilton sequence first and then the Hamilton-VQE sequence.
+- `scripts/experiments/run_vhamilton.py` — reproduces the VHamilton experiments in run order and writes them to `results/chemistry/`.
+- `scripts/experiments/run_all_experiments.py` — runs the Hamilton sequence first and then the VHamilton sequence.
 - `scripts/experiments/_experiment_utils.py` — shared logging, command-recording, CSV and compiler-output parsing helpers.
 - `docs/EXPERIMENT_RUN_ORDER.md` — canonical ordered checklist with commands and result destinations.
 - `results/README.md` — result-folder map.

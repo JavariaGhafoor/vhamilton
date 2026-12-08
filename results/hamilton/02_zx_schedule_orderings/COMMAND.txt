@@ -1,1 +1,1 @@
-cabal run gen-tables -- /Users/jav/PycharmProjects/vhamilton/results/hamilton/02_zx_schedule_orderings zx-orderings
+cabal run gen-tables -- results/hamilton/02_zx_schedule_orderings zx-orderings

@@ -1,1 +1,0 @@
-/Users/jav/PycharmProjects/vhamilton/.venv/bin/python -m scripts.experiments.validate_analytic_direct --experiment scaling --out-dir /Users/jav/PycharmProjects/vhamilton/results/hamilton_vqe/12_analytic_direct_precision_scaling

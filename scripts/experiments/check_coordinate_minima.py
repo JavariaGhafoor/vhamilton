@@ -5,7 +5,7 @@ E(nu*) <= E(nu* with clock j set to q).  No fitted curve is involved.
 
 Usage:
   python -m scripts.experiments.check_coordinate_minima \
-    --matrix results/hamilton_vqe/11_analytic_direct_global_validation/direct_validation_matrix.csv
+    --matrix results/chemistry/validation/direct_validation_matrix.csv
 """
 import argparse
 import csv

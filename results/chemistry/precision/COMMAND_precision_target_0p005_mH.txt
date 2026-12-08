@@ -1,0 +1,1 @@
+.venv/bin/python -m scripts.chemistry.chem_decompose_vqe --target-error-mh 0.005 --output-json results/chemistry/precision/precision_target_0p005_mH.json

@@ -9,7 +9,7 @@ for comparison, the four half-turns of the level-1 Lie circuit written as sequen
 blocks [Z(a/2), X(b/2), Z(a/2), X(b/2)], whose exact meaning is that circuit.
 
 Usage:
-    python3 scripts/experiments/clock_signs.py results/trotter_vqe_signs
+    python3 scripts/experiments/clock_signs.py results/signs
 """
 
 import json

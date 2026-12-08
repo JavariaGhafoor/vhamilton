@@ -1,1 +1,0 @@
-/Users/jav/PycharmProjects/vhamilton/.venv/bin/python -m scripts.chemistry.chem_decompose --block upper --level 14

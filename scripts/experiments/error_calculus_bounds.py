@@ -12,7 +12,7 @@ Writes a CSV per panel and a pgfplots figure to OUT_DIR.
 
 Usage:
   python -m scripts.experiments.error_calculus_bounds \
-    --out-dir results/hamilton_vqe/13_error_calculus_bounds
+    --out-dir results/chemistry/bounds
 """
 import argparse
 import csv
