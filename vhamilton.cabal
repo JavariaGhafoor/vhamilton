@@ -1,11 +1,11 @@
 cabal-version:      2.4
 name:               vhamilton
 version:            0.1.0.0
-synopsis:           Interleaving Semantics for Hamiltonians
+synopsis:           VHamilton: variational programs with open clocks
 description:        Generate and compare circuit families from Hamiltonians
 license:            BSD-3-Clause
-author:             Anonymous
-maintainer:         a@a.a
+author:             Javaria Ghafoor, Amr Sabry
+maintainer:         Javaria Ghafoor <jghafoor@iu.edu>
 build-type:         Simple
 
 common warnings

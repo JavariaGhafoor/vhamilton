@@ -15,7 +15,7 @@ A fresh clone of this repository, built unchanged with GHC 9.4.8 (no build worka
 | `search` | Step 1 (exhaustive), step 4 (128 queries) and step 5 (38 queries): identical; all reach (28,30,19). |
 | `exhaustive` | Certificate identical: optimum (223,238,155), runner-up 5.0e-5 mHa (9.7e-7 scaled) above it, also at 50 digits. |
 | `qaoa` | `summary.log` and all three grids identical. |
-| `trotter` | Levels 0, 1 and 2: all 256 energies per level identical. Levels 3 and 4: rerun in progress. |
+| `trotter` | Levels 0 to 4: all 256 energies per level identical, and `summary.log` unchanged. |
 | `strang` | Compiler grid at level 0 identical; model grids equal up to the sign of zero. |
 | `hamilton/01`–`05` | Identical, except that `table_zx_ord.tex` lists the tied orderings X→Z and Z→X (both 0.1933) in the opposite order. |
 
