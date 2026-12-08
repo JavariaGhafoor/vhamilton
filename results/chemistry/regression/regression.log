@@ -1,13 +1,8 @@
 Build profile: -w ghc-9.4.8 -O1
 In order, the following will be built (use -v for more details):
- - pih-0.1.0.0 (test:regression) (file /Users/jav/PycharmProjects/vhamilton/dist-newstyle/build/aarch64-osx/ghc-9.4.8/pih-0.1.0.0/cache/build changed)
-./pih.cabal has been changed. Re-configuring with most recently used options.
-If this fails, please run configure manually.
-Configuring test suite 'regression' for pih-0.1.0.0..
-Preprocessing test suite 'regression' for pih-0.1.0.0..
-Building test suite 'regression' for pih-0.1.0.0..
-[2 of 2] Linking /Users/jav/PycharmProjects/vhamilton/dist-newstyle/build/aarch64-osx/ghc-9.4.8/pih-0.1.0.0/t/regression/build/regression/regression [Library changed]
-ld: warning: ignoring duplicate libraries: '-lm'
+ - vhamilton-0.1.0.0 (test:regression) (first run)
+Preprocessing test suite 'regression' for vhamilton-0.1.0.0..
+Building test suite 'regression' for vhamilton-0.1.0.0..
 Running 1 test suites...
 Test suite regression: RUNNING...
 
@@ -47,5 +42,5 @@ PASS  VQE exact ground
 All regression tests passed.
 Test suite regression: PASS
 Test suite logged to:
-/Users/jav/PycharmProjects/vhamilton/dist-newstyle/build/aarch64-osx/ghc-9.4.8/pih-0.1.0.0/t/regression/test/pih-0.1.0.0-regression.log
+/Users/jav/PycharmProjects/vhamilton/dist-newstyle/build/aarch64-osx/ghc-9.4.8/vhamilton-0.1.0.0/t/regression/test/vhamilton-0.1.0.0-regression.log
 1 of 1 test suites (1 of 1 test cases) passed.
