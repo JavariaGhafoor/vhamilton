@@ -8,7 +8,7 @@ variational parameters. That family supplies the parameterized time-evolution
 blocks used in the variational quantum eigensolver (VQE) experiments.
 
 The language, its semantics and the experiments are described here:<br>
-[*Variational Programs with Open Clocks*](https://doi.org/10.48550/arXiv.2610.40988)
+[*Variational Quantum Programs with Open Clocks*](https://doi.org/10.48550/arXiv.2610.40988)
 (Javaria Ghafoor and Amr Sabry, arXiv:2610.40988)
 
 **What changes in the language?** Only the set of **bare actions**: VHamilton
